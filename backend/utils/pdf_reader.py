@@ -1,0 +1,19 @@
+from PyPDF2 import PdfReader
+
+def extract_text_from_pdf(file_path):
+    reader = PdfReader(file_path)
+
+    text = ""
+
+    for page in reader.pages:
+        extracted = page.extract_text()
+
+        if extracted:
+            text += extracted
+
+    total_pages = len(reader.pages)
+
+    return text, total_pages
+
+
+

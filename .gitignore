@@ -1,0 +1,25 @@
+node_modules
+# Python
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# Uploads
+backend/uploads/
+backend/faiss_index/
+
+# Node
+node_modules/
+
+# Build
+dist/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
