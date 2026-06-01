@@ -10,7 +10,7 @@ import {
   Sparkles,
   FileText,
   Boxes,
- Search,
+  Search,
   BrainCircuit,
   Send,
   ShieldCheck,
@@ -123,7 +123,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/ask?question=${encodeURIComponent(question)}`
+        `https://documind-ai-production-ffad.up.railway.app/ask?question=${encodeURIComponent(question)}`,
       );
 
       const data = await response.json();
@@ -160,15 +160,20 @@ function App() {
 
     formData.append("file", selectedFile);
 
-    try {
-      const response = await fetch("http://127.0.0.1:8000/upload", {
-        method: "POST",
-        body: formData,
-      });
+   try {
+  const response = await fetch(
+    "https://documind-ai-production-ffad.up.railway.app/upload",
+    {
+      method: "POST",
+      body: formData,
+    }
+  );
 
-      const data = await response.json();
+  const data = await response.json();
 
-      setPdfName(data.pdf_name || selectedFile.name);
+  console.log(data);
+
+  setPdfName(data.pdf_name || selectedFile.name);
       setTotalPages(data.pages || 0);
       setTotalChunks(data.chunks || 0);
 
@@ -183,10 +188,9 @@ function App() {
 
       setUploadMessage(data.message || "PDF uploaded successfully!");
     } catch (error) {
-      console.log(error);
-
-      setUploadMessage("Upload failed.");
-    }
+  console.log(error);
+  setUploadMessage("Upload failed.");
+}
 
     setUploading(false);
   };
@@ -194,9 +198,7 @@ function App() {
   return (
     <div
       className={`relative flex min-h-screen overflow-hidden ${
-        darkMode
-          ? "bg-[#020617] text-white"
-          : "bg-gray-100 text-black"
+        darkMode ? "bg-[#020617] text-white" : "bg-gray-100 text-black"
       }`}
     >
       {/* BACKGROUND GLOWS */}
@@ -335,7 +337,6 @@ function App() {
       {/* MAIN */}
 
       <div className="flex-1 px-10 py-10 relative z-10 overflow-y-auto">
-        
         {/* SETTINGS */}
 
         {activeTab === "settings" && (
@@ -347,9 +348,7 @@ function App() {
                 <div>
                   <h2 className="text-2xl font-semibold">Dark Mode</h2>
 
-                  <p className="text-white/50 mt-2">
-                    Toggle application theme
-                  </p>
+                  <p className="text-white/50 mt-2">Toggle application theme</p>
                 </div>
 
                 <button
@@ -417,9 +416,7 @@ function App() {
                       {item.answer}
                     </p>
 
-                    <p className="text-white/30 mt-4 text-sm">
-                      {item.time}
-                    </p>
+                    <p className="text-white/30 mt-4 text-sm">{item.time}</p>
                   </div>
                 ))
               )}
