@@ -3,7 +3,16 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+# model = SentenceTransformer("all-MiniLM-L6-v2")
+model = None
+
+def get_model():
+    global model
+
+    if model is None:
+        model = SentenceTransformer("all-MiniLM-L6-v2")
+
+    return model
 
 
 
@@ -26,7 +35,7 @@ def chunk_text(text, chunk_size=700, overlap=150):
 
 
 def create_embeddings(chunks):
-    embeddings = model.encode(chunks).astype("float32")
+    embeddings = get_model().encode(chunks).astype("float32")
     return embeddings
 
 
@@ -49,4 +58,4 @@ def load_faiss_index():
 
 
 def query_embeddings(question):
-    return model.encode([question]).astype("float32")
+    return get_model().encode([question]).astype("float32")
