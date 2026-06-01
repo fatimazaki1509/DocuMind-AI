@@ -6,3 +6,6 @@ sentence-transformers
 faiss-cpu
 numpy
 requests
+groq
+python-dotenv
+PyPDF2
