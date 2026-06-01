@@ -103,7 +103,7 @@ async def upload_pdf(file: UploadFile = File(...)):
 def ask_question(question: str):
     global stored_chunks
 
-    index = load_faiss_index()
+    
 
     question_embedding = query_embeddings(question)
 
