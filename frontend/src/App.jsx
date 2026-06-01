@@ -152,6 +152,8 @@ function App() {
   // ================= UPLOAD PDF =================
 
   const uploadPDF = async () => {
+
+    
     if (!selectedFile) return;
 
     setUploading(true);

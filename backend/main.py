@@ -64,9 +64,10 @@ def home():
 @app.post("/upload")
 async def upload_pdf(file: UploadFile = File(...)):
 
+    os.makedirs("uploads", exist_ok=True)
+
     file_path = f"uploads/{file.filename}"
 
-    # save pdf
     with open(file_path, "wb") as f:
         f.write(await file.read())
 
