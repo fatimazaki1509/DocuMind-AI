@@ -34,9 +34,10 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://documind-ai-production-ffad.up.railway.app"
+        "https://documind-ai-production-ffad.up.railway.app",
+        "https://docu-mind-ai-sandy.vercel.app"
     ],
-    allow_credentials=False,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
