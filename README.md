@@ -1,3 +1,9 @@
+![React](https://img.shields.io/badge/React-18-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
+![Python](https://img.shields.io/badge/Python-3.10-yellow)
+![FAISS](https://img.shields.io/badge/FAISS-VectorDB-orange)
+![Vercel](https://img.shields.io/badge/Vercel-Deployed-black)
+![Railway](https://img.shields.io/badge/Railway-Backend-purple)
 # DocuMind AI
 
 An AI-powered document intelligence platform that enables users to upload PDF documents and ask natural language questions using Semantic Search, Vector Embeddings, FAISS, and Large Language Models.
